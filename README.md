@@ -11,6 +11,12 @@ app/       94 KB of HTML/CSS/JS (the whole UI, ~2,620 lines)
 src-tauri/ 133 lines of Rust (file IO, session state, window chrome)
 ```
 
+## Download
+
+Windows and Linux builds are on [Releases](https://github.com/ChaosCodify/shmd-v2/releases):
+portable `shmd.exe`, NSIS installer, `.deb` and `.AppImage`. The release also
+carries the source zip with `build.sh`.
+
 ## Version 1 or version 2?
 
 Version 2 is a rewrite, not an update. Both apps still work, and they keep their
