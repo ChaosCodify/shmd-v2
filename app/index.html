@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="matrix">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost">
+<title>SH.MD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="titlebar">
+  <span class="brand">SH<span class="ac">.</span>MD<span class="blink" aria-hidden="true">_</span></span>
+  <span class="vsep">│</span>
+  <span id="tbName" class="tbname">untitled.md</span>
+  <span id="tbDirty" class="dirty" hidden>●</span>
+  <span class="drag"></span>
+  <div class="wctl">
+    <button id="wMin" class="wb" title="minimize" aria-label="Minimize">─</button>
+    <button id="wMax" class="wb" title="maximize" aria-label="Maximize">□</button>
+    <button id="wClose" class="wb close" title="close" aria-label="Close">✕</button>
+  </div>
+</header>
+
+<nav id="toolbar">
+  <button id="bFile" class="tb menu" title="file menu">file</button>
+  <span class="vsep">│</span>
+  <button class="tb fmt" data-md="bold" title="bold · Ctrl+Shift+B">b</button>
+  <button class="tb fmt" data-md="italic" title="italic · Ctrl+I">i</button>
+  <button class="tb fmt" data-md="code" title="inline code">`x`</button>
+  <button class="tb fmt" data-md="fence" title="code block · Ctrl+Shift+K">{}</button>
+  <button class="tb fmt" data-md="heading" title="heading">h</button>
+  <button class="tb fmt" data-md="list" title="list">-</button>
+  <button class="tb fmt" data-md="quote" title="quote">&gt;</button>
+  <button class="tb fmt" data-md="link" title="link · Ctrl+K">[]</button>
+  <button class="tb fmt" data-md="table" title="table">tbl</button>
+  <button class="tb fmt" data-md="hr" title="divider">---</button>
+  <span class="grow"></span>
+  <div class="modes" role="group" aria-label="View mode">
+    <button class="mb" data-mode="edit" title="editor">edit</button>
+    <button class="mb" data-mode="view" title="preview">view</button>
+    <button class="mb" data-mode="split" title="editor + preview">split</button>
+  </div>
+  <span class="vsep">│</span>
+  <button id="bFind" class="tb" title="find &amp; replace · Ctrl+F">find</button>
+  <button id="bSettings" class="tb" title="settings · Ctrl+,">cfg</button>
+</nav>
+
+<main id="main">
+  <aside id="sidebar">
+    <div class="shead">
+      <span class="stxt">buffers</span>
+      <span id="tabCount" class="scount">1</span>
+      <button id="bSide" class="sidebtn" title="hide sidebar (Ctrl+B)" aria-label="Toggle sidebar">[&lt;]</button>
+    </div>
+    <div id="tablist" role="list"></div>
+    <div class="sfoot">
+      <button id="bNew" class="sf" title="new buffer · Ctrl+N">+ new</button>
+      <button id="bOpen" class="sf" title="open files · Ctrl+O">open</button>
+    </div>
+  </aside>
+
+  <section id="workspace">
+    <div id="ed">
+      <div id="gutter"><div id="gutterIn"></div></div>
+      <div id="pane">
+        <div id="curLine"></div>
+        <div id="hl" aria-hidden="true"><div id="hlIn"></div></div>
+        <textarea id="ta" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"
+                  aria-label="Markdown editor" placeholder="start typing…"></textarea>
+      </div>
+    </div>
+    <div id="pv" tabindex="0"></div>
+  </section>
+</main>
+
+<div id="findbar" hidden>
+  <span class="fprompt">:</span>
+  <input id="fFind" type="text" placeholder="find" spellcheck="false" autocomplete="off" aria-label="Find">
+  <span class="fop">→</span>
+  <input id="fRep" type="text" placeholder="replace" spellcheck="false" autocomplete="off" aria-label="Replace">
+  <button id="fPrev" class="ib" title="previous (Shift+Enter)">^</button>
+  <button id="fNext" class="ib" title="next (Enter)">v</button>
+  <button id="fRepOne" class="ib wide" title="replace this match">replace</button>
+  <button id="fRepAll" class="ib wide" title="replace every match">all</button>
+  <button id="fCase" class="ib togg" title="match case">Aa</button>
+  <button id="fRegex" class="ib togg" title="regular expression">.*</button>
+  <span id="fCount" class="fcount">0</span>
+  <span class="grow"></span>
+  <button id="fClose" class="ib" title="close (Esc)">✕</button>
+</div>
+
+<footer id="statusbar">
+  <span id="stMode" class="badge">split</span>
+  <span id="stPath" class="si ell mut">no file</span>
+  <span id="stWords" class="si">0 words</span>
+  <span id="stChars" class="si mut">0 chars</span>
+  <span id="stTokens" class="si mut" title="rough estimate (characters ÷ 4)">~0 tok</span>
+  <span id="stLines" class="si mut">1 line</span>
+  <span class="grow"></span>
+  <span id="stPos" class="si mut">ln 1, col 1</span>
+  <span id="stTheme" class="si mut">matrix</span>
+</footer>
+
+<div id="menu" class="popup" hidden></div>
+<div id="ctx" class="popup" hidden></div>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

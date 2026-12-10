@@ -1,0 +1,25 @@
+# rust / tauri
+target/
+src-tauri/target/
+src-tauri/target-v2/
+src-tauri/gen/schemas/
+src-tauri/gen/android/
+src-tauri/gen/apple/
+
+# node (only used when the tauri cli comes from npx)
+node_modules/
+package-lock.json
+
+# builds
+dist/
+builds/
+out/
+bundle/
+
+# local state
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

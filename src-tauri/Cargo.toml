@@ -1,0 +1,28 @@
+[package]
+name = "shmd"
+version = "2.0.0"
+description = "SH.MD — a fast, offline markdown editor"
+authors = ["SH.MD contributors"]
+edition = "2021"
+rust-version = "1.77"
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+
+# Smaller, faster binaries. These apply to Windows and Linux builds alike.
+[profile.release]
+opt-level = "s"      # size-first codegen, still fast
+lto = true           # cross-crate inlining: smaller and quicker
+codegen-units = 1    # best possible optimisation
+panic = "abort"      # drop unwind tables
+strip = true         # no symbols in the shipped binary
+incremental = false
+
+[profile.dev]
+opt-level = 1        # usable dev builds without full optimisation
