@@ -22,7 +22,7 @@ carries the source zip with `build.sh`.
 Version 2 is a rewrite, not an update. Both apps still work, and they keep their
 own session files, so you can run them side by side.
 
-| | **V1** â€” [ChaosCodify/shmd](https://github.com/ChaosCodify/shmd) `1.0.1` | **V2** â€” this repo `2.0.1` |
+| | **V1** — [ChaosCodify/shmd](https://github.com/ChaosCodify/shmd) `1.0.1` | **V2** — this repo `2.0.1` |
 |---|---|---|
 | Frontend | one 152 KB `index.html`, CodeMirror + highlight.js from a CDN | 94 KB of plain HTML/CSS/JS, nothing from the network |
 | Needs internet | yes, for highlighting to load | no, never |
@@ -38,7 +38,7 @@ V1 stays as it is. This repository holds V2 only.
 ## What changed in v2
 
 **Look**
-- Riced terminal design â€” thin borders, monospace everywhere, a blinking `_`
+- Riced terminal design — thin borders, monospace everywhere, a blinking `_`
   beside the wordmark
 - `[<]` sidebar handle shrinks the buffer list to a 26 px rail
 - 16 themes: Matrix, Amber, Frost, Dracula, Nord, Gruvbox, Cyberpunk, Tokyo
@@ -53,7 +53,7 @@ V1 stays as it is. This repository holds V2 only.
 - Edit / View / Split as before, now also on `Ctrl+E`
 - **Heading outline** (`Ctrl+Shift+O`) with filter and Enter-to-jump
 - **Duplicate as new file** on the tab menu, for template work
-- **Token estimate** in the status bar (`chars Ã· 4`)
+- **Token estimate** in the status bar (`chars ÷ 4`)
 - Session restore brings back tabs, unsaved text, scroll position and groups
 - First run adopts the tab list and groups from V1, so nothing is lost
 
@@ -67,7 +67,7 @@ V1 stays as it is. This repository holds V2 only.
 - Lazy buffers: a clean tab's text is released on switch and re-read on click, so
   RAM follows the document you edit, not every tab you opened
 - Atomic saves (temp file + fsync + rename) and an external-change guard
-- Raw HTML is escaped on purpose â€” a prompt file never executes
+- Raw HTML is escaped on purpose — a prompt file never executes
 - Export to one standalone HTML file
 - Native file dialogs, tab completion for lists, `Tab`/`Shift+Tab` indent
 - Linux support: AppImage, `.deb`, `.rpm`, and a build script that installs what
@@ -75,38 +75,38 @@ V1 stays as it is. This repository holds V2 only.
 
 ## What it does
 
-- **Multi-file tabs** â€” open as many documents as you like, drag to reorder
-- **Tab groups** â€” collapsible, coloured groups in the sidebar. Drag a tab onto a
+- **Multi-file tabs** — open as many documents as you like, drag to reorder
+- **Tab groups** — collapsible, coloured groups in the sidebar. Drag a tab onto a
   group to file it; right-click a group to rename, recolour, collapse, add a file
   or delete it. Groups and their colours come back with the session
-- **Right-click menus** â€” on a tab (save, close others, move to group, copy path),
+- **Right-click menus** — on a tab (save, close others, move to group, copy path),
   a group, the sidebar/toolbar/status bar, the editor (undo, cut, copy, paste) and
   the preview (copy, select all)
-- **Session restore** â€” tabs, unsaved text and scroll position come back after a restart
-- **Edit / View / Split** â€” full-width editor, full-width reader, or both side by side
-- **Markdown highlighting in the editor** â€” headings, emphasis, links, code, quotes
+- **Session restore** — tabs, unsaved text and scroll position come back after a restart
+- **Edit / View / Split** — full-width editor, full-width reader, or both side by side
+- **Markdown highlighting in the editor** — headings, emphasis, links, code, quotes
 - **Fenced code highlighting** for ~20 languages, with per-block copy buttons
-- **Find & replace** â€” a command line under the workspace (never over it), case-sensitive
+- **Find & replace** — a command line under the workspace (never over it), case-sensitive
   and regex modes, replace one or all
-- **Heading outline** â€” `Ctrl+Shift+O` lists every heading in the current file; type to
+- **Heading outline** — `Ctrl+Shift+O` lists every heading in the current file; type to
   filter, Enter to jump to it
-- **Duplicate as new file** â€” right-click a tab to copy its text to a new file, so a
+- **Duplicate as new file** — right-click a tab to copy its text to a new file, so a
   template becomes the next card without a manual Save As
-- **Token estimate** â€” a rough `chars Ã· 4` count in the status bar for keeping prompts
+- **Token estimate** — a rough `chars ÷ 4` count in the status bar for keeping prompts
   a sane length
-- **Collapsible buffer sidebar** â€” the `[<]` handle shrinks it to a 26 px rail with `[>]`
-- **Sixteen themes** â€” Matrix, Amber, Frost, Dracula, Nord, Gruvbox, Cyberpunk,
+- **Collapsible buffer sidebar** — the `[<]` handle shrinks it to a 26 px rail with `[>]`
+- **Sixteen themes** — Matrix, Amber, Frost, Dracula, Nord, Gruvbox, Cyberpunk,
   Tokyo Night, Rose Pine, the four Catppuccin variants (Mocha, Latte, FrappÃ©,
   Macchiato), Everforest, Kanagawa and Solarized Light. `Ctrl+T` cycles, or pick
   one in `cfg`
 - Adjustable text size, CRT scanlines (on by default)
-- **Export to standalone HTML** â€” one file, styled, no dependencies
-- **Atomic saves** â€” temp file + fsync + rename, so a crash cannot truncate your document
-- **Lazy buffers** â€” a clean tab's text is released on switch and re-read on click, so
+- **Export to standalone HTML** — one file, styled, no dependencies
+- **Atomic saves** — temp file + fsync + rename, so a crash cannot truncate your document
+- **Lazy buffers** — a clean tab's text is released on switch and re-read on click, so
   RAM tracks the document you are editing, not every file you have opened
-- **External change guard** â€” if a file changed on disk, saving asks to overwrite or
+- **External change guard** — if a file changed on disk, saving asks to overwrite or
   reload; *Revert to saved* reloads on purpose
-- **First-run import** â€” if there is no v2 session yet, the tab list left by the 1.x
+- **First-run import** — if there is no v2 session yet, the tab list left by the 1.x
   build (same app-data folder) is adopted, so open documents and their groups carry
   over; a v2 session from before groups existed picks up the groups the same way
 - **Native file dialogs**, tab-completion for lists, `Tab`/`Shift+Tab` indent
@@ -114,12 +114,12 @@ V1 stays as it is. This repository holds V2 only.
 
 Markdown: headings (`#` and setext), fenced code, blockquotes, nested ordered and
 unordered lists, task lists, GFM tables, rules, inline code, bold/italic/strike,
-links, images, autolinks. Raw HTML is escaped on purpose â€” a prompt file should
+links, images, autolinks. Raw HTML is escaped on purpose — a prompt file should
 never execute.
 
 ## Build
 
-### Linux â€” two clicks
+### Linux — two clicks
 
 Double-click `build.sh`, or:
 
@@ -144,7 +144,7 @@ Options: `--portable` (binary only), `--dev` (dev window), `--yes` (no prompts),
 > If your file manager will not execute the script, run `chmod +x build.sh` once
 > (git sometimes loses the mode bit on Windows checkouts).
 
-### Windows â€” two clicks
+### Windows — two clicks
 
 Double-click `build.bat` (it runs `build.ps1`). Needs the Rust toolchain and the
 Visual Studio C++ build tools; the script will fetch rustup if it is missing.
@@ -167,7 +167,7 @@ cargo tauri build --no-bundle              # binary only
 ```
 
 Requires [Tauri CLI 2](https://tauri.app) (`cargo install tauri-cli --version "^2"`).
-The frontend is static â€” there is nothing to compile and nothing to install.
+The frontend is static — there is nothing to compile and nothing to install.
 
 ## Shortcuts
 
@@ -199,7 +199,7 @@ The frontend is static â€” there is nothing to compile and nothing to insta
   and highlight layer move on the compositor. Highlighting is throttled to
   animation frames, stats and preview are debounced.
 - **Rust release profile.** `opt-level = "s"`, `lto = true`,
-  `codegen-units = 1`, `panic = "abort"`, `strip = true` â€” for Windows and Linux
+  `codegen-units = 1`, `panic = "abort"`, `strip = true` — for Windows and Linux
   alike.
 - **No plugins beyond the file dialogs.** Window controls go straight through the
   Tauri window API; state is one JSON file in the app data directory.
