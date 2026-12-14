@@ -145,7 +145,7 @@
   .dot { width: 11px; height: 11px; padding: 0; border-radius: 2px; border: 1px solid #1f4a30; background: transparent; cursor: pointer; }
   .dot.on { background: var(--teal); border-color: var(--teal); }
   h3.subhead { font-size: 16px; margin: 40px 0 4px; color: var(--teal); }
-  .changes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .changes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .changes ul { margin: 10px 0 0; padding-left: 18px; color: #c8f5d4; font-size: 14px; }
   .changes li { margin: 7px 0; }
 
@@ -323,40 +323,43 @@
   <section id="changed">
     <div class="wrap">
       <h2>What changed from version 1 to version 2</h2>
-      <p class="sub">Version 2 shares no code with version 1. Same idea, a new engine under it.</p>
+      <p class="sub">Most of the workspace is the same. What changed is what runs underneath it, and a few small additions.</p>
       <div class="changes">
         <div class="card">
-          <h3>Look</h3>
+          <h3>It no longer needs the network</h3>
           <ul>
-            <li>A riced terminal design: thin borders, monospace text, a blinking <code>_</code> beside the wordmark.</li>
-            <li>16 built-in themes, Matrix to Solarized Light. Version 1 had a theme editor instead.</li>
-            <li>CRT scanlines, on by default, one switch to remove them.</li>
-            <li>The buffer list folds to a 26 px rail.</li>
+            <li>Version 1 loaded CodeMirror, highlight.js and marked from a CDN. Highlighting was dead until those arrived.</li>
+            <li>Version 2 has its own renderer and highlighter, about 300 lines. Nothing is fetched, ever.</li>
+            <li>The first paint no longer waits for a download, so it opens at once and works on a plane.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Workspace</h3>
+          <h3>Smaller, and on Linux too</h3>
           <ul>
-            <li>Tab groups you can colour, rename and collapse. Drag a tab into a group.</li>
-            <li>Right-click menus on tabs, groups, the toolbar, the status bar, the editor and the preview.</li>
-            <li>A heading outline with a filter, on <code>Ctrl+Shift+O</code>.</li>
-            <li>Duplicate a tab as a new file, for template work.</li>
-            <li>A rough token estimate in the status bar.</li>
-            <li>Edit, view and split on <code>Ctrl+E</code>.</li>
+            <li>The page went from 152 kB plus CDN files to 94 kB of local files.</li>
+            <li>The portable exe went from 9.3 MB to 3.3 MB (opt level s, LTO, strip).</li>
+            <li>Linux was not supported in version 1. Version 2 ships an AppImage and a <code>.deb</code>, built by one script.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Engine</h3>
+          <h3>New in version 2</h3>
           <ul>
-            <li>The markdown renderer and the code highlighter are about 300 lines of our own code. Version 1 fetched CodeMirror and highlight.js before you could type.</li>
-            <li>Nothing to download at startup, so the app opens at once and works offline.</li>
-            <li>Only the rows in view are painted, so long files stay light.</li>
-            <li>Atomic saves, and a warning when the file changed on disk.</li>
-            <li>Linux builds: AppImage and <code>.deb</code> from one script. Version 1 was Windows only.</li>
+            <li>CRT scanlines are a switch in <code>cfg</code>. Version 1 tied the CRT look to the theme and you could not turn it off.</li>
+            <li>Duplicate a tab as a new file, from the tab menu.</li>
+            <li>The buffer list folds to a 26 px rail with <code>[&lt;]</code>.</li>
+            <li>A warn-and-choose guard when the file changed on disk since you opened it.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Gone, or different</h3>
+          <ul>
+            <li>The theme editor is gone. Version 1 let you pick your own colours; version 2 gives you 16 fixed themes and <code>Ctrl+T</code>.</li>
+            <li>The session file is now <code>v2-session.json</code>. On first run, version 2 reads version 1's <code>session.json</code> and brings the tabs and groups over.</li>
+            <li>Both versions still run side by side, each with its own session.</li>
           </ul>
         </div>
       </div>
-      <p class="note">Both versions still work and keep their own session file, so your version 1 tabs stay where they are.</p>
+      <p class="note"><strong>Same as version 1:</strong> tabs, coloured and collapsible tab groups, right-click menus, the heading outline, find and replace with regular expressions, the token count, edit / view / split, and the custom title bar.</p>
     </div>
   </section>
 

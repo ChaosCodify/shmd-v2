@@ -35,7 +35,11 @@ own session files, so you can run them side by side.
 
 V1 stays as it is. This repository holds V2 only.
 
-## What changed in v2
+## What is in v2
+
+Some of this was already in v1 — tab groups, right-click menus, the heading
+outline and the token count came across. The list is what you get, not a claim
+that every line is new.
 
 **Look**
 - Riced terminal design — thin borders, monospace everywhere, a blinking `_`
@@ -44,7 +48,7 @@ V1 stays as it is. This repository holds V2 only.
 - 16 themes: Matrix, Amber, Frost, Dracula, Nord, Gruvbox, Cyberpunk, Tokyo
   Night, Rose Pine, the four Catppuccin variants, Everforest, Kanagawa,
   Solarized Light
-- CRT scanlines (on by default), adjustable text size
+- CRT scanlines as a switch (on by default), adjustable text size
 
 **Workspace**
 - Collapsible, coloured **tab groups**; drag a tab onto a group to file it
