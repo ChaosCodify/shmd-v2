@@ -1,6 +1,6 @@
 [package]
 name = "shmd"
-version = "2.0.1"
+version = "2.0.2"
 description = "SH.MD — a fast, offline markdown editor"
 authors = ["SH.MD contributors"]
 edition = "2021"
