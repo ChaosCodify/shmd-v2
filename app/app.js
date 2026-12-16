@@ -155,15 +155,39 @@ const THEME_KEYS = [
   'everforest', 'kanagawa', 'solarized',
 ];
 
+/* the colour fields the theme editor edits */
+const THEME_FIELDS = [
+  ['bg', 'background'], ['bg2', 'background 2'], ['bg3', 'background 3'],
+  ['bd', 'border'], ['bd2', 'border 2'],
+  ['tx', 'text'], ['tx2', 'text 2'], ['tx3', 'text 3'], ['tx4', 'text 4'],
+  ['ac', 'accent'], ['link', 'link'],
+  ['k', 'code keyword'], ['s', 'code string'], ['n', 'code number'], ['c', 'code comment'],
+];
+
+/* a built-in theme plus the user's edits, if any */
+function themeOf(key) {
+  const base = THEMES[key] || THEMES.matrix;
+  const extra = prefs.custom && prefs.custom[key];
+  return extra ? { ...base, ...extra } : base;
+}
+
+function normHex(v) {
+  v = String(v == null ? '' : v).trim();
+  if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+  return /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null;
+}
+
 /* ── prefs ────────────────────────────────────────────────── */
 
 const PREFS_KEY = 'shmd.prefs';
-const DEFAULTS = { theme: 'matrix', fontSize: 14, mode: 'split', sidebar: true, lines: true, scan: true, autosave: true };
-let prefs = { ...DEFAULTS };
+const DEFAULTS = { theme: 'matrix', fontSize: 14, mode: 'split', sidebar: true, lines: true, scan: true, autosave: true, custom: {} };
+let prefs = { ...DEFAULTS, custom: {} };
 
 try {
   const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
-  if (saved && typeof saved === 'object') prefs = { ...DEFAULTS, ...saved };
+  if (saved && typeof saved === 'object') {
+    prefs = { ...DEFAULTS, ...saved, custom: (saved.custom && typeof saved.custom === 'object') ? saved.custom : {} };
+  }
 } catch {}
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} };
 
@@ -736,6 +760,7 @@ function appMenu(e) {
     { label: 'Find…', key: 'Ctrl+F', run: () => toggleFind(true) },
     { label: 'Outline…', key: 'Ctrl+Shift+O', run: openOutline },
     { label: 'Settings…', key: 'Ctrl+,', run: openSettings },
+    { label: 'Theme editor…', run: openThemeEditor },
     { label: 'Cheat sheet', key: 'F1', run: openHelp },
     { sep: true },
     { label: 'Toggle Sidebar', key: 'Ctrl+B', run: toggleSidebar },
@@ -1056,7 +1081,7 @@ function applyMode(m) {
 
 function applyTheme(key) {
   if (!THEMES[key]) key = 'matrix';
-  const t = THEMES[key];
+  const t = themeOf(key);
   const s = document.documentElement.style;
   const set = (name, v) => s.setProperty(name, v);
   set('--bg', t.bg); set('--bg2', t.bg2); set('--bg3', t.bg3);
@@ -1214,7 +1239,7 @@ async function exportHtml() {
   if (!path) return;
   if (!/\.html?$/i.test(path)) path += '.html';
 
-  const th = THEMES[prefs.theme] || THEMES.matrix;
+  const th = themeOf(prefs.theme);
   const css = `:root{color-scheme:${th.light ? 'light' : 'dark'}}
 html{background:${th.bg};color:${th.tx}}
 body{margin:0 auto;padding:48px 24px;max-width:820px;font:16px/1.65 ui-monospace,"Cascadia Mono",Consolas,monospace;background:${th.bg};color:${th.tx}}
@@ -1776,7 +1801,7 @@ function openSettings() {
 
   const sw = el('div', 'swatches');
   for (const key of THEME_KEYS) {
-    const t = THEMES[key];
+    const t = themeOf(key);
     const b = el('button', 'sw' + (prefs.theme === key ? ' on' : ''));
     const chip = el('i');
     chip.style.background = t.ac;
@@ -1791,6 +1816,10 @@ function openSettings() {
     sw.append(b);
   }
   body.append(row('Theme', 'Ctrl+T cycles', sw));
+
+  const editBtn = el('button', 'btn', 'Open…');
+  editBtn.onclick = openThemeEditor;
+  body.append(row('Theme editor', 'edit the colours of the selected theme', editBtn));
 
   const stepper = el('div', 'stepper');
   const minus = el('button', 'btn', '−');
@@ -1826,6 +1855,189 @@ function openSettings() {
   body.append(el('div', 'dlg-h', 'about'), grid);
 
   openModal({ title: 'settings', body, width: '600px', actions: [{ label: 'Done', value: 1, kind: 'primary' }] });
+}
+
+/* ── theme editor ─────────────────────────────────────────── */
+
+function exportThemeData(key, colors) {
+  const out = {};
+  for (const [f] of THEME_FIELDS) out[f] = colors[f];
+  return { name: (THEMES[key]?.name || key) + ' (custom)', theme: key, colors: out };
+}
+
+async function saveThemeFile(data) {
+  const text = JSON.stringify(data, null, 2) + '\n';
+  const name = (data.theme || 'custom') + '-theme.json';
+  if (!HAS_TA) {
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('theme exported');
+    return;
+  }
+  let path;
+  try { path = await pickSave(name, [{ name: 'Theme', extensions: ['json'] }]); }
+  catch { toast('file dialog unavailable'); return; }
+  if (!path) return;
+  if (!/\.json$/i.test(path)) path += '.json';
+  try {
+    await inv('write_file', { path, content: text });
+    toast('theme exported · ' + base(path));
+  } catch { toast('export failed'); }
+}
+
+function readBrowserFile(accept) {
+  return new Promise((resolve) => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = accept;
+    inp.onchange = async () => {
+      try { resolve(await inp.files[0].text()); } catch { resolve(null); }
+    };
+    inp.click();
+  });
+}
+
+async function loadThemeFile() {
+  if (HAS_TA) {
+    let files;
+    try {
+      files = await inv('plugin:dialog|open', { options: { multiple: false, title: 'Import theme', filters: [{ name: 'Theme', extensions: ['json'] }] } });
+    } catch { toast('file dialog unavailable'); return null; }
+    const path = Array.isArray(files) ? files[0] : files;
+    if (!path) return null;
+    try { return await inv('read_file', { path }); } catch { toast('cannot read file'); return null; }
+  }
+  return readBrowserFile('.json');
+}
+
+function openThemeEditor() {
+  const key = THEMES[prefs.theme] ? prefs.theme : 'matrix';
+  const base = THEMES[key];
+  let cur = { ...base, ...((prefs.custom && prefs.custom[key]) || {}) };
+
+  const wrap = el('div');
+  const note = el('p', 'tnote', 'Editing “' + base.name + '”. Changes apply at once and are saved with your settings.');
+  const grid = el('div', 'tform');
+  const rows = {};
+
+  const sections = [
+    ['base', ['bg', 'bg2', 'bg3', 'bd', 'bd2']],
+    ['text', ['tx', 'tx2', 'tx3', 'tx4', 'ac', 'link']],
+    ['code', ['k', 's', 'n', 'c']],
+  ];
+  const fieldLabel = Object.fromEntries(THEME_FIELDS);
+  for (const [sec, fields] of sections) {
+    grid.append(el('div', 'tsec', sec));
+    for (const f of fields) {
+      const label = el('label', '', fieldLabel[f]);
+      const picker = el('input', 'tpick');
+      picker.type = 'color';
+      picker.value = normHex(cur[f]) || '#000000';
+      picker.setAttribute('aria-label', fieldLabel[f] + ' colour');
+      const hex = el('input', 'thex');
+      hex.type = 'text';
+      hex.spellcheck = false;
+      hex.maxLength = 7;
+      hex.value = cur[f];
+      hex.setAttribute('aria-label', fieldLabel[f] + ' hex value');
+      rows[f] = { picker, hex };
+
+      picker.oninput = () => {
+        hex.value = picker.value;
+        hex.classList.remove('bad');
+        setColor(f, picker.value);
+      };
+      hex.oninput = () => {
+        const v = normHex(hex.value);
+        if (!v) { hex.classList.add('bad'); return; }
+        hex.classList.remove('bad');
+        picker.value = v;
+        setColor(f, v);
+      };
+      hex.addEventListener('blur', () => {
+        const v = normHex(hex.value);
+        hex.classList.toggle('bad', !v);
+        if (v) hex.value = v;
+      });
+      grid.append(label, picker, hex);
+    }
+  }
+
+  function setColor(field, value) {
+    cur[field] = value;
+    if (value === base[field]) {
+      if (prefs.custom[key]) {
+        delete prefs.custom[key][field];
+        if (!Object.keys(prefs.custom[key]).length) delete prefs.custom[key];
+      }
+    } else {
+      prefs.custom[key] = { ...(prefs.custom[key] || {}), [field]: value };
+    }
+    savePrefs();
+    applyTheme(key);
+  }
+
+  function refresh() {
+    for (const f of Object.keys(rows)) {
+      rows[f].picker.value = normHex(cur[f]) || '#000000';
+      rows[f].hex.value = cur[f];
+      rows[f].hex.classList.remove('bad');
+    }
+  }
+
+  const bar = el('div', 'tbar');
+  const reset = el('button', 'btn', 'Reset');
+  reset.title = 'back to the built-in ' + base.name;
+  reset.onclick = () => {
+    delete prefs.custom[key];
+    cur = { ...base };
+    refresh();
+    savePrefs();
+    applyTheme(key);
+    toast('reset to ' + base.name);
+  };
+  const exp = el('button', 'btn', 'Export…');
+  exp.onclick = () => saveThemeFile(exportThemeData(key, cur));
+  const imp = el('button', 'btn', 'Import…');
+  imp.onclick = async () => {
+    const text = await loadThemeFile();
+    if (text == null) return;
+    let data;
+    try { data = JSON.parse(text); } catch { toast('not a valid theme file'); return; }
+    if (!data || typeof data !== 'object') { toast('not a valid theme file'); return; }
+    const src = data.colors && typeof data.colors === 'object' ? data.colors : data;
+    const alias = { border: 'bd', border2: 'bd2', text: 'tx', text2: 'tx2', text3: 'tx3', text4: 'tx4', accent: 'ac' };
+    const next = { ...cur };
+    let n = 0;
+    for (const [raw, val] of Object.entries(src)) {
+      const f = alias[raw] || raw;
+      if (!Object.prototype.hasOwnProperty.call(fieldLabel, f)) continue;
+      const v = normHex(val);
+      if (!v) continue;
+      next[f] = v;
+      n++;
+    }
+    if (!n) { toast('no colours in that file'); return; }
+    for (const [f] of THEME_FIELDS) {
+      if (next[f] !== cur[f]) setColor(f, next[f]);
+    }
+    cur = next;
+    refresh();
+    toast('theme imported · ' + n + (n === 1 ? ' colour' : ' colours'));
+  };
+  bar.append(reset, exp, imp, el('span', 'grow'));
+
+  wrap.append(note, bar, grid);
+  openModal({
+    title: 'theme editor',
+    body: wrap,
+    width: '440px',
+    actions: [{ label: 'Done', value: 1, kind: 'primary' }],
+  });
 }
 
 function openHelp() {
@@ -2062,6 +2274,7 @@ $('#bFile').onclick = (e) => {
     { label: 'Close tab', key: 'Ctrl+W', run: () => closeTab(activeId) },
     '-',
     { label: 'Settings', key: 'Ctrl+,', run: openSettings },
+    { label: 'Theme editor…', run: openThemeEditor },
     { label: 'Cheat sheet', key: 'F1', run: openHelp },
   ]);
 };

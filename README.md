@@ -29,7 +29,7 @@ own session files, so you can run them side by side.
 | Windows | portable `shmd.exe`, 9.3 MB | `shmd.exe` 3.3 MB, installer 1.2 MB |
 | Linux | no build | AppImage + `.deb`, one script |
 | Rust | 1 file, Tauri v2 | 1 file, Tauri v2, `strip`/`lto`/`panic=abort` |
-| Themes | theme editor with custom themes | 16 built-in themes, `Ctrl+T` cycles |
+| Themes | theme editor with custom themes | 16 built-in themes, `Ctrl+T` cycles, theme editor with custom colours |
 | Startup | CDN round trip before the editor is usable | instant, everything is local |
 | Session file | `session.json` | `v2-session.json` (V1 keeps `session.json`) |
 
@@ -48,6 +48,7 @@ that every line is new.
 - 16 themes: Matrix, Amber, Frost, Dracula, Nord, Gruvbox, Cyberpunk, Tokyo
   Night, Rose Pine, the four Catppuccin variants, Everforest, Kanagawa,
   Solarized Light
+- Theme editor: change any colour of the current theme, live. Reset it, or export and import a theme as JSON. Custom colours are kept between launches
 - CRT scanlines as a switch (on by default), adjustable text size
 
 **Workspace**
@@ -102,7 +103,8 @@ that every line is new.
 - **Sixteen themes** — Matrix, Amber, Frost, Dracula, Nord, Gruvbox, Cyberpunk,
   Tokyo Night, Rose Pine, the four Catppuccin variants (Mocha, Latte, FrappÃ©,
   Macchiato), Everforest, Kanagawa and Solarized Light. `Ctrl+T` cycles, or pick
-  one in `cfg`
+  one in `cfg`. The theme editor changes any colour of the current theme, and
+  your custom colours come back after a restart
 - Adjustable text size, CRT scanlines (on by default)
 - **Export to standalone HTML** — one file, styled, no dependencies
 - **Atomic saves** — temp file + fsync + rename, so a crash cannot truncate your document
