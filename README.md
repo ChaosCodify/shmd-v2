@@ -22,7 +22,7 @@ carries the source zip with `build.sh`.
 Version 2 is a rewrite, not an update. Both apps still work, and they keep their
 own session files, so you can run them side by side.
 
-| | **V1** — [ChaosCodify/shmd](https://github.com/ChaosCodify/shmd) `1.0.1` | **V2** — this repo `2.0.2` |
+| | **V1** — [ChaosCodify/shmd](https://github.com/ChaosCodify/shmd) `1.0.1` | **V2** — this repo `2.0.3` |
 |---|---|---|
 | Frontend | one 152 KB `index.html`, CodeMirror + highlight.js from a CDN | 94 KB of plain HTML/CSS/JS, nothing from the network |
 | Needs internet | yes, for highlighting to load | no, never |
