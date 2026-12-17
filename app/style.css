@@ -582,6 +582,8 @@ body.mode-view #pv { flex: 1 1 100%; border-left: 0; }
 .kv { display: grid; grid-template-columns: 92px 1fr; gap: 3px 12px; font-size: 11px; }
 .kv dt { color: var(--tx3); }
 .kv dd { color: var(--tx2); word-break: break-all; user-select: text; -webkit-user-select: text; }
+.support-line { margin-top: 12px; font-size: 11px; color: var(--tx3); }
+.support-line a { color: var(--ac); text-decoration: underline; }
 
 /* theme editor */
 .tnote { font-size: 11px; color: var(--tx3); margin-bottom: 10px; }

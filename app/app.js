@@ -1854,6 +1854,21 @@ function openSettings() {
   add('offline', 'no network requests, no telemetry');
   body.append(el('div', 'dlg-h', 'about'), grid);
 
+  const support = el('p', 'support-line', 'Free, offline, no ads. ');
+  const tip = el('a', '', 'Buy me a coffee');
+  tip.href = 'https://ko-fi.com/chaoscodify';
+  tip.target = '_blank';
+  tip.rel = 'noopener noreferrer';
+  tip.addEventListener('click', (e) => {
+    if (!HAS_TA) return;
+    e.preventDefault();
+    inv('plugin:opener|open_url', { url: tip.href, openWith: null }).catch(() => {
+      window.open(tip.href, '_blank', 'noopener');
+    });
+  });
+  support.append(tip);
+  body.append(support);
+
   openModal({ title: 'settings', body, width: '600px', actions: [{ label: 'Done', value: 1, kind: 'primary' }] });
 }
 
