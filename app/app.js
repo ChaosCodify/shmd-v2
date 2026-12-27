@@ -188,6 +188,7 @@ try {
   if (saved && typeof saved === 'object') {
     prefs = { ...DEFAULTS, ...saved, custom: (saved.custom && typeof saved.custom === 'object') ? saved.custom : {} };
   }
+  if (!['edit', 'view', 'split'].includes(prefs.mode)) prefs.mode = DEFAULTS.mode;
 } catch {}
 const savePrefs = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {} };
 
@@ -1069,6 +1070,7 @@ function applyMode(m) {
   $('#stMode').textContent = m;
   prefs.mode = m;
   savePrefs();
+  if (HAS_TA && tabs.length) schedulePersist(250);
   if (m !== 'edit') renderPreview();
   else {
     // release the rendered document; it is rebuilt when you go back to split
@@ -1286,6 +1288,7 @@ async function persist() {
   let budget = 6 * 1024 * 1024;
   const data = {
     v: 2,
+    mode,
     active: Math.max(0, tabs.findIndex((t) => t.id === activeId)),
     groups: groups.map((g) => ({ id: g.id, name: g.name, color: g.color, open: g.open !== false })),
     tabs: tabs.map((t) => {
@@ -1383,6 +1386,10 @@ async function restore() {
       }
       st.grouped = true;
     }
+  }
+
+  if (st && ['edit', 'view', 'split'].includes(st.mode) && st.mode !== mode) {
+    applyMode(st.mode);
   }
 
   if (st && Array.isArray(st.groups)) {
