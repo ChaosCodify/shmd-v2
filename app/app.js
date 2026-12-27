@@ -202,7 +202,7 @@ let seq = 0;
 let FS = prefs.fontSize;
 let LH = Math.round(FS * 1.6);
 let mode = prefs.mode;
-let appInfo = { version: '2.0.3' };
+let appInfo = { version: '2.0.4' };
 let dragging = null;
 let persistTimer = 0;
 let activateSeq = 0;
@@ -1855,7 +1855,7 @@ function openSettings() {
 
   const grid = el('dl', 'kv');
   const add = (k, v) => { grid.append(el('dt', '', k), el('dd', '', v)); };
-  add('version', appInfo.version || '2.0.3');
+  add('version', appInfo.version || '2.0.4');
   add('runtime', HAS_TA ? 'Tauri ' + (appInfo.tauri || 'v2') : 'browser');
   add('state dir', appInfo.dataDir || appInfo.data_dir || '—');
   add('offline', 'no network requests, no telemetry');
