@@ -1,12 +1,13 @@
 # SH.MD v2
 
+> **Coded with AI.** I'll at least tell you instead of hiding it like some corpos (since it's just me). Check the code before you trust it.
+
 A lean, entirely offline markdown editor for notes and AI prompts.
 
 Tauri v2 shell + a plain frontend. No framework, no bundler, no CDN, no
 runtime dependencies, no telemetry, no network calls at all. It opens instantly,
 works on a plane, and every keystroke stays on your disk.
 
-> Coded with AI, but I'll at least tell you instead of hiding it like some corpos (since it's just me).
 
 ```
 app/       94 KB of HTML/CSS/JS (the whole UI, ~2,620 lines)
