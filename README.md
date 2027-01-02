@@ -1,6 +1,6 @@
 # SH.MD v2
 
-> **Coded with AI.** I'll at least tell you instead of hiding it like some corpos (since it's just me). Check the code before you trust it.
+> **Coded with AI.** I'll at least tell you instead of hiding it like some corpos (this is a solo project). Check the code before you trust it.
 
 A lean, entirely offline markdown editor for notes and AI prompts.
 
